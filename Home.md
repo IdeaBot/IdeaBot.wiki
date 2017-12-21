@@ -34,4 +34,4 @@ or
 and the bot should start up. There may be some spam of new forum posts on the first run, don't worry. It just means that the forums are popular.
 
 ### Suggesting Features:
-If you want a feature added, and you're too scared to try adding it yourself, throw it in at the bottom of the list contained here: [https://docs.google.com/document/d/1CREz-CWA0GrinAa7d22Q3nfpqj60wywQzJrYCcH1xhU/edit](https://docs.google.com/document/d/1CREz-CWA0GrinAa7d22Q3nfpqj60wywQzJrYCcH1xhU)
+If you want a feature added, and you're too scared to try adding it yourself, throw it in at the bottom of the list contained [here](https://docs.google.com/document/d/1CREz-CWA0GrinAa7d22Q3nfpqj60wywQzJrYCcH1xhU)
