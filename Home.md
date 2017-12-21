@@ -6,11 +6,17 @@ I'm sure you're just here because you wanted to click on all the nice tabs and s
 You need two Python3 libraries installed before the bot will function properly.
 
 First, install BeautifulSoup4 with
+
 ```pip3 install beautifulsoup4```
+
 or
+
 ```pip install beautifulsoup4```.
 
 Second, install discord.py with
+
 ```pip3 install discord```
+
 or
+
 ```pip install discord```
