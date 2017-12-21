@@ -22,7 +22,8 @@ or
 ```pip install discord```
 
 Now the bot is ready to run! (Yes, the thing legit takes three seconds to set up)
-to start the bot, use
+
+To start the bot, use
 
 ```python3 main.py```
 
