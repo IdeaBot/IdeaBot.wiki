@@ -20,3 +20,14 @@ Second, install discord.py with
 or
 
 ```pip install discord```
+
+Now the bot is ready to run! (Yes, the thing legit takes three seconds to set up)
+to start the bot, use
+
+```python3 main.py```
+
+or 
+
+```python3.6 main.py```
+
+and the bot should start up. There may be some spam of new forum posts on the first run, don't worry. It just means that the forums are popular.
