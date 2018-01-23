@@ -23,7 +23,7 @@ To start the bot, use
 
 or 
 
-```python3.6 main.py``` (if you have other Python3 versions installed
+```python3.6 main.py``` (if you have other Python3 versions installed)
 
 and the bot should start up. There may be some spam of new forum posts on the first run, don't worry. It just means that the forums are popular.
 
