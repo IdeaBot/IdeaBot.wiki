@@ -35,13 +35,19 @@ This will try to add a url to the watchlist for the reddit scraper. If successfu
 Pong!
 
 ### Ping ###
-This respond wiht "PONG.". Because the developer in charge of refactoring thought it'd be funnier than doing nothing. This can be done by sending something like `@<Idea's Username> ping`
+This responds with "PONG.". Because the developer in charge of refactoring thought it'd be funnier than doing nothing. This can be done by sending something like `@<Idea's Username> ping`
 
 ## Benchmark ##
 My bench is so marked its just a pile of woodchips
 
 ### Benchmark ###
 This counts the time, in seconds, that it took to do whatever else you wanted it to do. It will send another message after the operation is complete saying the time, in seconds, that the operation took. This can be done by sending something like `@<Idea's Username> benchmark <operation>`.  Benchmarking only works with a few operations now, mainly `ping` and `execute`.
+
+## Feature List/Request ##
+Somebody requested a feature to reqeust features.
+
+### Feature List/Request ###
+This responds with the forum thread and Google Doc where we're collecting feature requests so that you can add your own ideas to them.  This can be called with `@Idea feature list` or `@Idea feature request`.
 
 # Passive Features #
 Idea may or may not respond to these, and they don't require you to ping Idea to activate.
