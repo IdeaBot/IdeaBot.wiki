@@ -19,3 +19,15 @@
 - [Feature List & Requests](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#feature-listrequest)
 
 **[Passive Features](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#passive-features)**
+
+**[Advanced Features](https://github.com/NGnius/IdeaBot/wiki)**
+
+- [Voting](https://github.com/NGnius/IdeaBot/wiki/Voting)
+
+- [Quoting](https://github.com/NGnius/IdeaBot/wiki/Quotes)
+
+- [Running Bits of Code](https://github.com/NGnius/IdeaBot/wiki/Executing-Code-Snippets)
+
+- [Making Commands](https://github.com/NGnius/IdeaBot/wiki/Making-Commands)
+
+- [Making Reaction-based Commands](https://github.com/NGnius/IdeaBot/wiki/Making-Reaction-based-Commands)
