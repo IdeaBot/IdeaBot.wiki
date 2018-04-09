@@ -26,6 +26,8 @@
 
 - [Quoting](https://github.com/NGnius/IdeaBot/wiki/Quotes)
 
+- [Reaction Roles](https://github.com/NGnius/IdeaBot/wiki/Reaction-based-Roles)
+
 - [Running Bits of Code](https://github.com/NGnius/IdeaBot/wiki/Executing-Code-Snippets)
 
 - [Making Commands](https://github.com/NGnius/IdeaBot/wiki/Making-Commands)
