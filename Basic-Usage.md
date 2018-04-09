@@ -1,4 +1,4 @@
-This is up to date with the most recent release, but more detailed. Most recent release is: _v0.1.5_
+This is up to date with the most recent release, but more detailed. Most recent release is: _v0.3.1_
 
 ### This is for users, not the bot maintainer ###
 Technically and ideally, Idea has no commands. The intent of the message interpretation system is to allow users to use regular sentences to get the bot to do things, instead of using commands. Of course, currently that isn't really the case, so talking to the bot isn't as intuitive as it could be.
