@@ -16,6 +16,25 @@ This is perhaps the most intuitive operation Idea can do right now. In order to 
 ### Getting Your Discord User ID ###
 Even though your User ID is mainly a big integer that Discord uses on their back-end, this is also useful if you don't have Developer mode enabled in the Discord app. To get Idea to give you your user ID, type send something like `@<Idea's Username> What's my ID?`.
 
+## Pin ##
+Pin pon. Oh no wait, that's not right.
+
+### Pinning a Message ###
+A workaround to not give people the ability to delete messages on the server, while still allowing people to pin messages. To get Idea to pin a message, react to the message you want pinned with the pin emoji 📌.
+
+## ToDo List ##
+Why do things when you can just add them to a ToDo list for later on?
+
+### Add ###
+To add to your personal to do list, send `@<Idea's Username> todo <thing to add to to do list>`
+
+### Remove ###
+To remove from your personal to do list, send `@<Idea's Username> todo remove <number>`, where `<number>` is the item's number on the list that you want removed.
+
+### View ### 
+To view your personal list, send `@<Idea's Username> todo`.
+Idea will always send this to you in a private message, unless you add `-p` to the end.
+
 ## Snark ##
 Insults are always necessary
 
