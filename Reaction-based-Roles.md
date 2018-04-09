@@ -30,7 +30,7 @@ Once the message is created, you can go ahead and edit the messsage to make it l
 
 
 
-### *Notes:* ###
+### *Notes* ###
 
 *- To find an emoji's ID, send a message with ` ID ` in it, and then react with the emoji you want identified (permissions permitting).*
 
