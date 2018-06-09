@@ -21,7 +21,7 @@ For demonstration purposes matches is implemented, but it does not have to be.
 ```python
 from libs import reaction as reactioncommand
 
-class RetryCommand(reactioncommand.AdminReactionAddCommand):
+class Reaction(reactioncommand.AdminReactionAddCommand):
 
     def matches(self, reaction, user):
         return reaction.emoji == (self.matchemoji(self.emoji) or False) and user == reaction.message.author
