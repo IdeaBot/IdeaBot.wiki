@@ -19,7 +19,7 @@ This is the Retry Command (located in reactions/ping.py).
 For demonstration purposes matches is implemented, but it does not have to be.
 
 ```python
-from reactions import reactioncommand
+from libs import reaction as reactioncommand
 
 class RetryCommand(reactioncommand.AdminReactionAddCommand):
 
@@ -34,16 +34,18 @@ class RetryCommand(reactioncommand.AdminReactionAddCommand):
 It may look like a lot to take in at first, but it's actually quite simple.  Let's break it down a few lines at a time so we can see how it works
 
 ```python
-from reactions import reactioncommand
+from libs import reaction as reactioncommand
 ```
 
-The `reactioncommand` import has the ReactionCommand interface class as well as some utility interfaces that can mix in extra functionality to your commands. In this case, AdminReactionAddCommand is used because we need the client variable (hence `Admin`) and we want the reaction command to run when a reaction is added (hence `Add`).
+The `reactioncommand` import has the ReactionCommand interface class as well as some utility interfaces that can mix in extra functionality to your commands. In this case, AdminReactionAddCommand is used because we need the client (bot) variable (hence `Admin`) and we want the reaction command to run when a reaction is added (hence `Add`).
 
 ```
-class RetryCommand(reactioncommand.AdminReactionAddCommand):
+class Reaction(reactioncommand.AdminReactionAddCommand):
 ```
 
-This is declaring a class and extending a class: AdminReactionAddCommand.  This is a utility interface from `reactioncommand`.  Ideally you should use `ReactionAddCommand` and/or `ReactionRemoveCommand` whenever appropriate in your own commands, instead of their Admin counterparts. In this case we want the client variable though, so using the Admin interface is appropriate.
+This is declaring the Reaction class and extending a class: AdminReactionAddCommand.  This is a utility interface from `reaction`, imported as `reactioncommand` to be more verbose.  Ideally you should use `ReactionAddCommand` and/or `ReactionRemoveCommand` whenever appropriate in your own commands, instead of their Admin counterparts. In this case we want the client variable though, so using the Admin interface is appropriate.
+
+You can declare other classes in the same file as your reaction command, but the `Reaction` class must be declared. IdeaBot calls the each `Reaction` class while loading each reaction command, so the loading of your reaction command will fail if a `Reaction` class does not exist in your Python file.
 
 ```python
     def matches(self, reaction, user):
@@ -51,22 +53,53 @@ This is declaring a class and extending a class: AdminReactionAddCommand.  This 
         # (None or False) = False ; this prevents returning a NoneType when expecting a bool
 ```
 
-This is the matches method.  This will match the emoji ID you set up earlier in ./data/emoji.config and passed to your class when you initialized it in main.py as well. In this case matches also checks to make sure the user is the author, to prevent people from running other people's messages.
+This is the matches method.  This will match the emoji ID you set up earlier by running the emoji setup command (`@Idea emoji -> retry`). In this case, matches also checks to make sure the user is the author, to prevent people from running other people's messages.
 
 ```python
     def action(self, reaction, user, client):
         yield from client.on_message(reaction.message)
 ```
 
-This runs on_message for the message The `yield from` syntax may be unfamiliar to you, but this is just due to using some `asyncio` stuff in the discord library.
+This runs `on_message` for the message The `yield from` syntax may be unfamiliar to you, but this is just due to using some `asyncio` stuff in the discord library.
 
 ## Hooking Your Reaction Command Into IdeaBot ##
 
-When you write your command, save it in its own file in the commands directory.  Unfortunately it's not as simple as just writing a command; you still have to tell the bot that it exists for it to use it.  Fortunately all you need to do is write 2 lines to do this!
-
-In `main.py` there are 2 additions you need to make to get the bot to use your command:
-
-* At the top of the file add the line `from reactions import <your_command>` where <your_command> is the name of the file you wrote your command in.
-* At the bottom, in the `if __name__ == '__main__':` block, add the line bot.register_reaction_command(<your_command>.<YourCommand>(all_emojis_func=bot.get_all_emojis, emoji=bot.get_data(EMOJIS_LOCATION, "<your_emoji>"))` where your_command is the name of the import, YourCommand is the name of the class in the file you wrote and <your_emoji> is the name associated with the emoji's ID in ./data/emoji.config. If you command isn't specific to one emoji, you don't even need to include the emoji parameter!
+IdeaBot automatically loads all reaction commands placed directly in `/reactions/` or `/reactions/*/` (ie one folder deep). When you write your reaction command, save it in its own file in the reactions directory.
 
 After this, you're ready to test.  There are instructions on how to start the bot in the Home wiki page.  Make sure you command works the way you want it to before sending a pull request.
+
+## Utility Interfaces ##
+
+A lot of utility interfaces are similar between the command and reaction libs.
+
+### On Reaction Add ###
+Extending `ReactionAddCommand` will make your command get checked every time an emoji reaction is added to a message. This interface, or `ReactionRemoveCommand`, must be extended by your command if it doesn't extend any other utility interfaces.
+
+### On Reaction Remove ###
+Extending `ReactionRemoveCommand` will make your command get checked every time an emoji reaction is removed from a message. This interface, or `ReactionRemoveCommand`, must be extended by your command if it doesn't extend any other utility interfaces.
+
+### Private Reacting ###
+Extending `PrivateReactionCommand` will make your command require to be sent in a Private Message to Idea to match it.
+
+### Accessing bot variables ###
+Extending `AdminReactionCommand` will make your command's `action` method be called with an extra parameter, the bot's namespace (this is the `self` namespace of the bot class). Your command's action command must be able to accept the bot variable, like this:
+```python
+def action(self, message, send_func, client):
+    # whatever you want it to do
+    pass
+```
+
+### Watched messages ###
+Extending `WatchCommand` will give you access to the `self.always_watch_messages` list, which contains all the messages the bot will always watch. Add a command to the list to make sure the bot won't forget about the message when it hits it's memory quota for messages.
+
+### Roles ###
+Extending `RoleReaction` will give you access to the `self.role_messages` variable, which is a dictionary of dictionaries, stored by message id, associating emoji ID (or emoji strings, if it's a Unicode emoji) to role ID.
+
+### Global-esque commands ###
+Extending `Multi` will give you access to variables shared by other commands contained in the same folder through the `self.public_namespace` command.
+
+### Useless? ###
+Extending `Dummy` will make your command do nothing. Both `matches` and `action` won't be called. This is useful in conjunction with `Multi` to set up variables for other commands in the same folder.
+
+### Config ###
+Extending `Config` will give your command access to your configuration file for the command, as set by `<your command name>config=<your command's configuration's name>.config` in `/data/config.config`. The configuration file is a `dataloader.datafile` assigned to `self.config`.
