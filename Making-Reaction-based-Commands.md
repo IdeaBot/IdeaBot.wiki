@@ -39,7 +39,7 @@ from libs import reaction as reactioncommand
 
 The `reactioncommand` import has the ReactionCommand interface class as well as some utility interfaces that can mix in extra functionality to your commands. In this case, AdminReactionAddCommand is used because we need the client (bot) variable (hence `Admin`) and we want the reaction command to run when a reaction is added (hence `Add`).
 
-```
+```python
 class Reaction(reactioncommand.AdminReactionAddCommand):
 ```
 
