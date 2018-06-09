@@ -6,7 +6,7 @@ This page is intended for people who want to help expand IdeaBot by giving it mo
 
 There is Command interface (located in commands/command.py if your curious) that you need to implement for the bot to recognize your command.  There are two methods you need to write in your command: matches and action.
 
-`matches(self, message)` should return `True` when the message should be responded to by the bot.  Note that `message` is a `discord.Message` object, so to get the text of the message, you'll have to do `message.content`.  Also note that regex `MatchObject`s habe boolean values, so you can return the result of `re.search`.
+`matches(self, message)` should return `True` when the message should be responded to by the bot.  Note that `message` is a `discord.Message` object, so to get the text of the message, you'll have to do `message.content`.  Also note that regex `MatchObject`s have boolean values, so you can return the result of `re.search`.
 
 `action(self, message, send_func)` should do whatever you want the bot to do when responding to your command.  You can assume that `message` already passed the `matches` method you wrote, so you don't have to do validation on it.  `send_func` is a `discord.Client::send_message` function.  Call it like `yield from send_func(message.channel, "<Your text here>")`.
 
@@ -15,10 +15,10 @@ There is Command interface (located in commands/command.py if your curious) that
 This is the Ping Command (located in commands/ping.py)
 
 ```python
-from commands import command
+from libs import command
 import re
 
-class PingCommand(command.DirectOnlyCommand, command.BenchmarkableCommand):
+class Command(command.DirectOnlyCommand, command.BenchmarkableCommand):
     '''PingCommand is a command that responds to the word "ping" as a quick way
     of checking that the bot is working correctly.'''
 
@@ -33,17 +33,19 @@ class PingCommand(command.DirectOnlyCommand, command.BenchmarkableCommand):
 It may look like a lot to take in at first, but it's actually quite simple.  Let's break it down a few lines at a time so we can see how it works
 
 ```python
-from commands import command
+from libs import command
 import re
 ```
 
 The `command` import has the Command interface class as well as some utility interfaces that can mix in extra functionality to your commands.  The `re` import is the regular expression library, which this command uses to match the message.
 
-```
-class PingCommand(command.DirectOnlyCommand, command.BenchmarkableCommand):
+```python
+class Command(command.DirectOnlyCommand, command.BenchmarkableCommand):
 ```
 
-This is declaring a class and extending two classes: DirectOnlyCommand and BenchmarkableCommand.  Both of these classes are utility interfaces from `command`.  DirectOnlyCommand makes sure that the bot has been mentioned in the message before allowing a command to execute.  BenchmarkableCommand makes it so that if the word benchmark appears in the message, the bot will keep track of how long the action took to complete.  You should use these whenever appropriate in your own commands.  If you don't want to use either of them, just extend `command.Command`.
+This is declaring the Command class and extending two classes: DirectOnlyCommand and BenchmarkableCommand.  Both of these classes are utility interfaces from `command`.  DirectOnlyCommand makes sure that the bot has been mentioned in the message before allowing a command to execute.  BenchmarkableCommand makes it so that if the word benchmark appears in the message, the bot will keep track of how long the action took to complete.  You should use these whenever appropriate in your own commands.  If you don't want to use either of them, just extend `command.Command`.
+
+You can declare other classes in the same file as your command, but the Command class must be declared. IdeaBot calls the each `Command` class while loading each command, so the loading of your command will fail if a `Command` class does not exist in your Python file.
 
 ```python
     def matches(self, message):
@@ -60,16 +62,42 @@ This is the matches method.  `r\bping\b` searches for the full word "ping" anywh
 
 As talked about before, this is using the `send_func` function to respond to the message in the same channel.  The `yield from` syntax may be unfamiliar to you, but this is just due to using some `asyncio` stuff in the discord library.
 
-## Hooking Your Command Into IdeaBot ##
+## Loading Commands into IdeaBot##
 
-When you write your command, save it in its own file in the commands directory.  Unfortunately it's not as simple as just writing a command; you still have to tell the bot that it exists for it to use it.  Fortunately all you need to do is write 2 lines to do this!
-
-In `main.py` there are 2 additions you need to make to get the bot to use your command:
-
-* At the top of the file add the line `from commands import <your_command>` where <your_command> is the name of the file you wrote your command in.
-* At the bottom, in the `if __name__ == '__main__':` block, add the line bot.register_command(<your_command>.<YourCommand>(user=user_func))` where your_command is the name of the import and YourCommand is the name of the class in the file you wrote.  If you didn't extend DirectOnlyCommand, you don't even need to include the user param!
-
+IdeaBot automatically loads all commands placed directly in `/commands/` or `/commands/*/` (ie one folder deep). When you write your command, save it in its own file in the commands directory.  
 After this, you're ready to test.  There are instructions on how to start the bot in the Home wiki page.  Make sure you command works the way you want it to before sending a pull request.
+
+## Utility Interfaces ##
+
+### Benchmarking ###
+Extending `BenchmarkableCommand` allows the user to benchmark the execution time required by your command when they have "benchmark" in them
+
+### Mention required ###
+Extending `DirectOnlyCommand` will make your command require a ping directed at Idea (@Idea) to match it.
+
+### Private Messaging ###
+Extending `PrivateCommand` will make your command require to be sent in a Private Message to Idea to match it.
+
+### Accessing bot variables ###
+Extending `AdminCommand` will make your command's `action` method be called with an extra parameter, the bot's namespace (this is the `self` namespace of the bot class). Your command's action command must be able to accept the bot variable, like this:
+```python
+def action(self, message, send_func, client):
+    # whatever you want it to do
+    pass
+```
+
+### Watched messages ###
+Extending `WatchCommand` will give you access to the `self.always_watch_messages` list, which contains all the messages the bot will always watch. Add a command to the list to make sure the bot won't forget about the message when it hits it's memory quota for messages.
+
+### Global-esque commands ###
+Extending `Multi` will give you access to variables shared by other commands contained in the same folder through the `self.public_namespace` command.
+
+### Useless? ###
+Extending `Dummy` will make your command do nothing. Both `matches` and `action` won't be called. This is useful in conjunction with `Multi` to set up variables for other commands in the same folder.
+
+### Config ###
+Extending `Config` will give your command access to your configuration file for the command, as set by `<your command name>config=<your command's configuration's name>.config` in `/data/config.config`. The configuration file is a `dataloader.datafile` assigned to `self.config`.
+
 
 ## Advanced Commanding ##
 
