@@ -33,3 +33,5 @@
 - [Making Commands](https://github.com/NGnius/IdeaBot/wiki/Making-Commands)
 
 - [Making Reaction-based Commands](https://github.com/NGnius/IdeaBot/wiki/Making-Reaction-based-Commands)
+
+- [Making Plugins](https://github.com/NGnius/IdeaBot/wiki/Making-Plugins)
