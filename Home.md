@@ -5,7 +5,7 @@ I'm sure you're just here because you wanted to click on all the nice tabs and s
 ### Running it for the first time:
 You need two Python3 libraries installed before the bot will function properly. These are stored in the requirements.txt so it's one easy command
 
-First, install BeautifulSoup4 with
+First, install BeautifulSoup4 & Discord.py with
 
 ```pip3 install -r <path to IdeaBot directory>/requirements.txt```
 
@@ -19,7 +19,7 @@ Now the bot is ready to run! (Yes, the thing legit takes three seconds to set up
 
 To start the bot, use
 
-```python3 main.py``` (if you only have Python3.6 installed)
+```python3 main.py``` (if you only have Python3.6 or greater installed)
 
 or 
 
@@ -28,4 +28,4 @@ or
 and the bot should start up. There may be some spam of new forum posts on the first run, don't worry. It just means that the forums are popular.
 
 ### Suggesting Features:
-If you want a feature added, and you're too scared to try adding it yourself, throw it in at the bottom of the list contained [here](https://docs.google.com/document/d/1CREz-CWA0GrinAa7d22Q3nfpqj60wywQzJrYCcH1xhU)
+If you want a feature added, and you don't want to make it yourself, ask for it in the #wishlist channel [on our Discord](https://discord.gg/gwq2vS7)!
