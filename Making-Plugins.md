@@ -21,10 +21,43 @@ After this, you're ready to test.  There are instructions on how to start the bo
 
 **WIP**
 
-### plugin.ThreadedPlugin ###
-Extending `ThreadedPlugin` will allow you to declare `threaded_action(self, q)`, which is spawned in a separate thread to allow for true non-blocking operations.
+### plugin.Plugin ###
+Extending `Plugin` will allow you to create your own simple plugin.
 
-> self.__init__(should_spawn_process=True, **kwargs)
+ *__CONFIGURATION__:* `(defined in <plugin name>.config, under [DEFAULT])`
+
+- `period`*: defines the length of time, in seconds, between calls to `action()`
+
+*-required
+
+
+
+> self.__init __(**kwargs)
+
+Creates the Plugin. You should call `super().__init__(**kwargs)` right below, so that the interface works properly.
+
+> self.action()
+
+The action for the plugin to do. This will be repeated externally, so there is no need to loop the whole function to prevent the task from ending (also **don't** do that, since it can block the rest of the bot from executing code). Must be declared with `async def`, instead of simply `def`.
+
+> self.shutdown()
+
+Called when Idea shuts down. This should be used for saving information that you will load next time Idea is started (you can do that in your `self.__init__` function).
+
+**All of the following functions are sub-classes of Plugin, so they all have the same methods, even if it is not explicitly written.**
+
+### plugin.ThreadedPlugin ###
+Extending `ThreadedPlugin` will allow you to declare `threaded_action(self, q)`, which is spawned in a separate thread to allow for true non-blocking operations. The downside to this is you lose access to shared variables (they won't update in the new thread).
+
+ *__CONFIGURATION__:* `(defined in <plugin name>.config, under [DEFAULT])`
+
+- `threadedperiod`*: defines the length of time, in seconds, between calls to `threaded_action()`
+
+*-required
+
+
+
+> self.__init __(should_spawn_process=True, **kwargs)
 
 Creates the ThreadedPlugin object. Set `should_spawn_process=False` if you plan on using `self.spawn_process()` later, 
 otherwise `self.threaded_action()` will be spawned in a new thread when `__init__()` is called, 
@@ -45,7 +78,8 @@ This will be repeated externally, so there is no need to loop internally to prev
 
 > self.action()
 
-This is setup by default. Uses the constants declared in `plugin` to interpret dict or dict-like objects in `self.queue`
+This is setup by default. Uses the constants declared in `plugin` to interpret dict or dict-like objects in `self.queue`.
+Must be defined with `async def`.
 
 > self.queue
 
