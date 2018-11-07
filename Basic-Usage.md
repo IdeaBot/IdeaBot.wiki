@@ -1,4 +1,4 @@
-This is up to date with the most recent release, but more detailed. Most recent release is: _v0.3.1_
+This is up to date with the most recent release, but more detailed. Most recent release is: _v0.7_
 
 ### This is for users, not the bot maintainer ###
 Technically and ideally, Idea has no commands. The intent of the message interpretation system is to allow users to use regular sentences to get the bot to do things, instead of using commands. Of course, currently that isn't really the case, so talking to the bot isn't as intuitive as it could be.
@@ -6,6 +6,11 @@ Technically and ideally, Idea has no commands. The intent of the message interpr
 # Using Idea # 
 ## Getting Idea To Listen ##
 Idea will always respond when you ping (@<Idea's Username>) it. This is hard-coded and will always work - if Idea doesn't understand you it will tell you that instead of ignoring you. In order for Idea to do any operation (command), you must ping Idea in the same message as said command.
+
+## HELP! ##
+I've fallen and I can't get up
+### The Almighty Command ###
+The most useful command is always the command that tells you how to use all the other commands. The command explains itself when you do `@<Idea's Username> help`. Use `@<Idea's Username> help <command>` to get the help information for <command>.
 
 ## Whats ##
 1.21 jigawhats
@@ -44,11 +49,12 @@ Figure it out yourself, I've already said it twice now. This randomly chooses a 
 ### List ###
 This will list everything Idea has in said list of snarky comments that are stored in a file. This can be activated by having `list` in the same message that you activate snark with
 
-## Reddit Watchlist ##
-Because Reddit is too painful to not automate
+## Scrapers ##
+Because the Internet is too painful to not automate
 
-### Adding to Watchlist ###
-This will try to add a url to the watchlist for the reddit scraper. If successful, notifications about activity on that thread will be announced along with everything else. Do this by sending something like ```@<Idea's Username> add `<url>` to watchlist```. Note the usage of the tack (``` ` ```), as it is required.
+### Adding a page ###
+This will try to add a url to the list of scraped pages. If successful, notifications about activity on that thread will be announced along with everything else. Do this by sending something like ```@<Idea's Username> add `<url>` ```.
+The channel scraping results/changes are sent to is the channel the command was used in, by default. To specify a different channel when adding a url, include the channel id after the command.
 
 ## Ping ##
 Pong!
@@ -63,7 +69,7 @@ My bench is so marked its just a pile of woodchips
 This counts the time, in seconds, that it took to do whatever else you wanted it to do. It will send another message after the operation is complete saying the time, in seconds, that the operation took. This can be done by sending something like `@<Idea's Username> benchmark <operation>`.  Benchmarking only works with a few operations now, mainly `ping` and `execute`.
 
 ## Feature List/Request ##
-Somebody requested a feature to reqeust features.
+Somebody requested a feature to request features.
 
 ### Feature List/Request ###
 This responds with the forum thread and Google Doc where we're collecting feature requests so that you can add your own ideas to them.  This can be called with `@Idea feature list` or `@Idea feature request`.
@@ -76,12 +82,14 @@ JK we love you JoshJammer <3
 
 ### Blaming Josh ###
 Idea will respond with a link to the (edited) screenshot which contains Blame Josh <shrug thingy>. This can be caused by saying something along the lines of `blame josh`
+(DEPRECATED, scheduled to be removed for v1.0)
 
 ## Potatoes ##
 PotatOS is best OS, even better than Linux
 
 ### Potato Emoji ###
 Idea will react to any post containing `forum post` with a potato. Don't ask, just accept.
+(DEPRECATED, scheduled to be removed for v1.0)
 
 # Outro #
 The bot does have other features, like scraping and sending messages related to Twitter, Reddit and Proboards (Freeforums). Those aren't really features for users, so they aren't explained here. Further information will be available about the general feature set in Current Features. There is also another command, probably the least intuitive of the bunch, which is locked down to only allow people with the correct permissions to activate it. It is designed as a debug and admin tool, and will be explained further in Advanced Usage.
