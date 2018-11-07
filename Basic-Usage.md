@@ -10,7 +10,7 @@ Idea will always respond when you ping (@<Idea's Username>) it. This is hard-cod
 ## HELP! ##
 I've fallen and I can't get up
 ### The Almighty Command ###
-The most useful command is always the command that tells you how to use all the other commands. The command explains itself when you do `@<Idea's Username> help`. Use `@<Idea's Username> help <command>` to get the help information for <command>.
+The most useful command is always the command that tells you how to use all the other commands. The command explains itself when you do `@<Idea's Username> help`. Use `@<Idea's Username> help <command>` to get the help information for <command>. NOTE: The help information is most likely more up to date than this wiki page.
 
 ## Whats ##
 1.21 jigawhats
@@ -92,4 +92,4 @@ Idea will react to any post containing `forum post` with a potato. Don't ask, ju
 (DEPRECATED, scheduled to be removed for v1.0)
 
 # Outro #
-The bot does have other features, like scraping and sending messages related to Twitter, Reddit and Proboards (Freeforums). Those aren't really features for users, so they aren't explained here. Further information will be available about the general feature set in Current Features. There is also another command, probably the least intuitive of the bunch, which is locked down to only allow people with the correct permissions to activate it. It is designed as a debug and admin tool, and will be explained further in Advanced Usage.
+The bot also has other features, like voting and quoting messages. Those are a bit more complicated, so they have their own pages.
