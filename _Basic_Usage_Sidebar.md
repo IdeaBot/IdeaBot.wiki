@@ -1,5 +1,7 @@
 **[Active Features](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#getting-idea-to-listen)**
 
+- [Help](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#help)
+
 - [Timezone Conversion](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#converting-times)
 
 - [User ID](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#getting-your-discord-user-id)
