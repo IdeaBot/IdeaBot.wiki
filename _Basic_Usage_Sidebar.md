@@ -1,3 +1,5 @@
+**[Setup](https://github.com/NGnius/IdeaBot/wiki/Setup)**
+
 **[Active Features](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#getting-idea-to-listen)**
 
 - [Help](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#help)
