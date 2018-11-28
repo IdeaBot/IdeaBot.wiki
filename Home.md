@@ -22,13 +22,13 @@ If both of those commands give an error, you probably need to install pip, or co
 
 ### Config
 
-In order to connect to the discord API, you need to create a credentials.config file in the /data folder containing the following:
+In order to connect to the Discord API, you need to create a credentials.config file in the /data folder containing the following:
 
 ```
 [DEFAULT]
 token=<your token>
 ```
-Replace `<your token>` with your Discord bot token generated from the Discord developper site.
+Replace `<your token>` with your Discord bot token generated from the [Discord developper site](https://discordapp.com/developers/applications/).
 
 ### Startup
 
