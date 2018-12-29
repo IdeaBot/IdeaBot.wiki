@@ -3,7 +3,7 @@ Welcome to the IdeaBot wiki!
 I'm sure you're just here because you wanted to click on all the nice tabs and see what they did. Nevertheless, I will explain how tf this thing works.
 
 ### Setup
-If you're looking for how to set up Idea on your server, [click here](https://github.com/NGnius/IdeaBot/wiki/Setup).
+If you're looking for how to set up Idea on your server, [click here](https://github.com/IdeaBot/IdeaBot/wiki/Setup).
 
 Otherwise, continue to learn how to host your own bot.
 
