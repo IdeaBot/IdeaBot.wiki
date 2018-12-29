@@ -1,41 +1,41 @@
-**[Setup](https://github.com/NGnius/IdeaBot/wiki/Setup)**
+**[Setup](https://github.com/IdeaBot/IdeaBot/wiki/Setup)**
 
-**[Active Features](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#getting-idea-to-listen)**
+**[Active Features](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#getting-idea-to-listen)**
 
-- [Help](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#help)
+- [Help](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#help)
 
-- [Timezone Conversion](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#converting-times)
+- [Timezone Conversion](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#converting-times)
 
-- [User ID](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#getting-your-discord-user-id)
+- [User ID](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#getting-your-discord-user-id)
 
-- [Pin](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#pinning-a-message)
+- [Pin](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#pinning-a-message)
 
-- [To Do List](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#todo-list)
+- [To Do List](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#todo-list)
 
-- [Snark](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#snark)
+- [Snark](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#snark)
 
-- [Reddit Watchlist](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#reddit-watchlist)
+- [Reddit Watchlist](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#reddit-watchlist)
 
-- [Ping](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#ping)
+- [Ping](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#ping)
 
-- [Benchmarking](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#benchmark)
+- [Benchmarking](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#benchmark)
 
-- [Feature List & Requests](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#feature-listrequest)
+- [Feature List & Requests](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#feature-listrequest)
 
-**[Passive Features](https://github.com/NGnius/IdeaBot/wiki/Basic-Usage#passive-features)**
+**[Passive Features](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#passive-features)**
 
-**[Advanced Features](https://github.com/NGnius/IdeaBot/wiki)**
+**[Advanced Features](https://github.com/IdeaBot/IdeaBot/wiki)**
 
-- [Voting](https://github.com/NGnius/IdeaBot/wiki/Voting)
+- [Voting](https://github.com/IdeaBot/IdeaBot/wiki/Voting)
 
-- [Quoting](https://github.com/NGnius/IdeaBot/wiki/Quotes)
+- [Quoting](https://github.com/IdeaBot/IdeaBot/wiki/Quotes)
 
-- [Reaction Roles](https://github.com/NGnius/IdeaBot/wiki/Reaction-based-Roles)
+- [Reaction Roles](https://github.com/IdeaBot/IdeaBot/wiki/Reaction-based-Roles)
 
-- [Running Bits of Code](https://github.com/NGnius/IdeaBot/wiki/Executing-Code-Snippets)
+- [Running Bits of Code](https://github.com/IdeaBot/IdeaBot/wiki/Executing-Code-Snippets)
 
-- [Making Commands](https://github.com/NGnius/IdeaBot/wiki/Making-Commands)
+- [Making Commands](https://github.com/IdeaBot/IdeaBot/wiki/Making-Commands)
 
-- [Making Reaction-based Commands](https://github.com/NGnius/IdeaBot/wiki/Making-Reaction-based-Commands)
+- [Making Reaction-based Commands](https://github.com/IdeaBot/IdeaBot/wiki/Making-Reaction-based-Commands)
 
-- [Making Plugins](https://github.com/NGnius/IdeaBot/wiki/Making-Plugins)
+- [Making Plugins](https://github.com/IdeaBot/IdeaBot/wiki/Making-Plugins)
