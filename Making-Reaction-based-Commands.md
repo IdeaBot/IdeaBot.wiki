@@ -95,9 +95,6 @@ Extending `WatchCommand` will give you access to the `self.always_watch_messages
 ### Roles ###
 Extending `RoleReaction` will give you access to the `self.role_messages` variable, which is a dictionary of dictionaries, stored by message id, associating emoji ID (or emoji strings, if it's a Unicode emoji) to role ID.
 
-### Global-esque commands ###
-Extending `Multi` will give you access to variables shared by other commands contained in the same folder through the `self.public_namespace` command.
-
 ### Useless? ###
 Extending `Dummy` will make your command do nothing. Both `matches` and `action` won't be called. This is useful in conjunction with `Multi` to set up variables for other commands in the same folder.
 
