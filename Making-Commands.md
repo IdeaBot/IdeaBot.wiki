@@ -128,7 +128,7 @@ Extending `Config` will give your command access to your configuration file for 
 ### Object-specific attributes ###
 
 #### matches ####
->**Command.help(self, message)** : *bool*
+>**Command.matches(self, message)** : *bool*
 >
 > **message**: discord.Message object of the sent message.
 >
