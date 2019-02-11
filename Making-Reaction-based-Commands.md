@@ -103,3 +103,51 @@ Extending `Dummy` will make your command do nothing. Both `matches` and `action`
 
 ### Config ###
 Extending `Config` will give your command access to your configuration file for the command, as set by `<your command name>config=<your command's configuration's name>.config` in `/data/config.config`. The configuration file is a `dataloader.datafile` assigned to `self.config`.
+
+## Attributes ##
+
+### Inherited Attributes ###
+
+#### send_message ####
+> [discord.Client.send_message](https://discordpy.readthedocs.io/en/latest/api.html#discord.Client.send_message)
+
+#### send_file ####
+> [discord.Client.send_message](https://discordpy.readthedocs.io/en/latest/api.html#discord.Client.send_file)
+
+#### add_reaction ####
+> [discord.Client.add_reaction](https://discordpy.readthedocs.io/en/latest/api.html#discord.Client.add_reaction)
+
+#### remove_reaction ####
+> [discord.Client.remove_reaction](https://discordpy.readthedocs.io/en/latest/api.html#discord.Client.remove_reaction)
+
+#### send_typing ####
+> [discord.Client.send_typing](https://discordpy.readthedocs.io/en/latest/api.html#discord.Client.send_typing)
+
+#### help ####
+>**Addon.help(self, help_args_str)** : *str*
+>
+> **help_args_str**: the rest of the help message. E.g. if the help message content is `@Idea help my_command some stuff` afterwards, help_args_str will contain `some stuff afterwards`. See UIdea's UI.py add-on for an example of how to use this to modify the behaviour.
+>
+> **returns** helpstring (defaults to the class's docstring unless help() is overriden)
+
+### Object-specific attributes ###
+
+#### matches ####
+> **Reaction.matches(self, reaction, user)** : *bool*
+>
+> **reaction**: discord.Reaction object of the reaction.
+>
+> **user**: discord.User object of the user who added/removed the reaction
+>
+> **returns** is match (whether action should be called for this command)
+
+#### action ####
+> *@asyncio.coroutine*
+>
+> **Reaction.action(self, reaction, user)** : *None*
+>
+> **reaction**: discord.Reaction object of the reaction.
+>
+> **user**: discord.User object of the user who added/removed the reaction
+>
+> **returns** None
