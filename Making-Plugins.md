@@ -17,11 +17,11 @@ Check out plugins in plugins/ for examples. The Plugin interface is very powerfu
 IdeaBot will automatically load all plugins in plugins/ and plugins/*/ (ie one folder deep) on startup. When you write your plugin, be sure to save it in the right folder.
 After this, you're ready to test.  There are instructions on how to start the bot in the Home wiki page.  Make sure your plugin works properly before sending a pull request.
 
-## Utility Interfaces ##
+# Utility Interfaces #
 
 **WIP**
 
-### plugin.Plugin ###
+## plugin.Plugin ##
 Extending `Plugin` will allow you to create your own simple plugin.
 
  *__CONFIGURATION__:* `(defined in <plugin name>.config, under [DEFAULT])`
@@ -30,95 +30,129 @@ Extending `Plugin` will allow you to create your own simple plugin.
 
 *-required
 
+## Attributes ##
 
+### Inherited Attributes ###
 
-> self.__init __(**kwargs)
+#### send_message ####
+> [discord.Client.send_message](https://discordpy.readthedocs.io/en/latest/api.html#discord.Client.send_message)
 
-Creates the Plugin. You should call `super().__init__(**kwargs)` right below, so that the interface works properly.
+#### send_file ####
+> [discord.Client.send_message](https://discordpy.readthedocs.io/en/latest/api.html#discord.Client.send_file)
 
-> self.action()
+#### add_reaction ####
+> [discord.Client.add_reaction](https://discordpy.readthedocs.io/en/latest/api.html#discord.Client.add_reaction)
 
-The action for the plugin to do. This will be repeated externally, so there is no need to loop the whole function to prevent the task from ending (also **don't** do that, since it can block the rest of the bot from executing code). Must be declared with `async def`, instead of simply `def`.
+#### remove_reaction ####
+> [discord.Client.remove_reaction](https://discordpy.readthedocs.io/en/latest/api.html#discord.Client.remove_reaction)
 
-> self.shutdown()
+#### send_typing ####
+> [discord.Client.send_typing](https://discordpy.readthedocs.io/en/latest/api.html#discord.Client.send_typing)
 
+#### help ####
+>**Addon.help(self, help_args_str)** : *str*
+>
+> **help_args_str**: the rest of the help message. E.g. if the help message content is `@Idea help my_command some stuff afterwards`, help_args_str will contain `some stuff afterwards`. See UIdea's UI.py add-on for an example of how to use this to modify the behaviour.
+>
+> **returns** helpstring (defaults to the class's docstring unless help() is overriden)
+
+### Object-specific attributes ###
+
+#### action ####
+The plugin's main action. This is looped externally.
+> *async*
+>
+> **Plugin.action(self)** : *None*
+>
+> **returns** None
+
+#### \_\_init\_\_ ####
+Creates the Plugin. You should call `super().__init__(*args, **kwargs)` first, so that the interface works properly.
+> **Plugin.\_\_init\_\_(self, \*args, \*\*kwargs)** : *None*
+>
+> **args**: list of parameters passed into the method.
+>
+> **kwargs**: dict of keyword arguments passed into the method.
+>
+> **returns** None
+
+#### shutdown ####
 Called when Idea shuts down. This should be used for saving information that you will load next time Idea is started (you can do that in your `self.__init__` function).
 
-**All of the following functions are sub-classes of Plugin, so they all have the same methods, even if it is not explicitly written.**
+> **Plugin.shutdown(self)** : *None*
+>
+> **returns** None
+**All of the following objects are sub-classes of Plugin, so they all have the same methods, even if it is not explicitly written.**
 
-### plugin.ThreadedPlugin ###
+#### public_namespace ####
+A package-wide object for sharing variables
+> **Plugin.public_namespace** : *CustomNamespace*
+
+## plugin.ThreadedPlugin ##
 Extending `ThreadedPlugin` will allow you to declare `threaded_action(self, q)`, which is spawned in a separate thread to allow for true non-blocking operations. The downside to this is you lose access to shared variables (they won't update in the new thread).
 
  *__CONFIGURATION__:* `(defined in <plugin name>.config, under [DEFAULT])`
 
 - `threadedperiod`*: defines the length of time, in seconds, between calls to `threaded_action()`
+- `endprocess`*: defines how the Process should be shutdown. Valid options are `terminate`, `join`, `none` and `kill` (Python3.7+ only)
 
 *-required
 
+### Object-specific Attributes ###
 
+#### \_\_init\_\_ ####
+Similar to **Plugin.\_\_init\_\_**, but with a special keyword argument
+> **ThreadedPlugin.\_\_init\_\_(self, \*args, should_spawn_process=True, \*\*kwargs)** : *None*
+>
+> **should_spawn_process** : boolean value which controls the starting of the threaded_action Process. Set this to False if you want to set up some variables before the process is spawned and cut of from the main execution thread's variables.
 
-> self.__init __(should_spawn_process=True, **kwargs)
+#### spawn_process ####
+Spawns the `threaded_action` Process in a seperate thread. As soon as this method is called, the threaded_action thread will possess a copy of variables, unless they're threadsafe like `multiprocessing.Queue`.
+> **ThreadedPlugin.spawn_process(self)** : *None*
 
-Creates the ThreadedPlugin object. Set `should_spawn_process=False` if you plan on using `self.spawn_process()` later, 
-otherwise `self.threaded_action()` will be spawned in a new thread when `__init__()` is called, 
-along with a separate copy of all variables declared up to that point.
-This should not be called outside of `__init__()` and never more than once.
-
-> self.spawn_process()
-
-Starts `self.threaded_action()` in a separate thread. All variables declared in this `ThreadedPlugin` up to this point will be copied over to the other thread, but variables created or changed afterwards will not be synced.
-
-Utility function for spawning the process
-
-> self.threaded_action(queue, **kwargs)
-
+#### threaded_action ####
 The action to be carried out in the separate thread. By default, `queue` can be used to send certain API tasks to the main thread. 
-Use the constants declared in `plugin` to associate `plugin.ARGS`(arguments) and `plugin.KWARGS` (keyword arguments) to an API method. Associations should use a dict or dict-like object.
-This will be repeated externally, so there is no need to loop internally to prevent the thread from completing.
+> **ThreadedPlugin.threaded_action(self, queue, \*\*kwargs)** : *None*
+> 
+> **queue** : multiprocessing.Queue object for sending (pickle-able) information to the main thread. This can also be accessed through `ThreadedPlugin.queue`. The default `ThreadedPlugin.action` allows the inherited `discord.Client` attributes to be called by sending a dict through `queue` with one of the constants as key to a dict containing args (key `plugin.ARGS`) and kwargs (key `plugin.KWARGS`) for `discord.Client` method.
+>
+> **kwargs** : dict of keyword arguments. Items in `ThreadedPlugin.threaded_kwargs` will be passed in as keyword arguments.
 
-> self.action()
-
-This is setup by default. Uses the constants declared in `plugin` to interpret dict or dict-like objects in `self.queue`.
-Must be defined with `async def`.
-
-> self.queue
-
-A `multiprocessing.Queue` object for communication between the `threaded_action`'s thread and the main thread
+#### queue ####
+> **ThreadedPlugin.queue** : A `multiprocessing.Queue` object for communication between the `threaded_action`'s thread and the main thread
 
 ### plugin.AdminPlugin ###
 Extending `AdminPlugin` will allow your Plugin to have access to the bot variables, through `self.client`.
 
-> self.client
+#### client/bot ####
+> **AdminPlugin.client** : The client variable. This is a modified (subclass) `discord.Client` object
 
-The client variable. This is a modified (subclass) `discord.Client` object
+> **AdminPlugin.bot** : alias of `AdminPlugin.client`
 
-> self.bot
+## plugin.OnReadyPlugin ##
+Extending `OnReadyPlugin` will make sure `action` is not called before the discord API is online and ready. Similar to `OnLoginPlugin`, but `OnReadyPlugin`s may call `action` before the discord API is fully online and ready.
 
-An alias of client
-
-### plugin.Multi ###
-Extending `Multi` will give you access to variables shared by other plugins, commands and reactions contained in the same folder through `self.public_namespace.<variable>`.
-
-> self.public_namespace
-
-A class object shared between all plugins, commands and reactions in subfolders sharing the same name in their respective directories.
-
-### plugin.OnReadyPlugin ###
-Extending `OnReadyPlugin` will make sure `action()` is not called before the discord API is online and ready. Great for preventing crashes for plugins that require a lot of interaction with the discord API often.
-
-### plugin.OnLoginPlugin ###
-Extending `OnLoginPlugin` will make sure `action()` is not called before the discord API is logged in. Similar to `OnReadyPlugin`, but probably calls `action()` before the discord API is fully online and ready. Great for preventing crashes for plugins that use a lot of information about the bot account, like `AdminPlugin`s.
+## plugin.OnLoginPlugin ##
+Extending `OnLoginPlugin` will make sure `action` is not called before the discord API is logged in. Similar to `OnReadyPlugin`, but `OnLoginPlugin`s calls `action` after the discord API is fully online and ready. Great for preventing crashes for plugins that use a lot of information about the bot account, like `AdminPlugin`s.
 
 ### plugin.OnMessagePlugin ###
-Extending `OnMessagePlugin` will make `action()` fire only after a message is sent, in any channel on any server (that Idea has access to). This is very similar to commands.
+Extending `OnMessagePlugin` will make `action` fire only after a message is sent, in any channel on any server (that Idea has access to). This is very similar to commands.
 
-> self.action(message)
-
-`action` is given another argument, `message`, as `discord.Message` object. Must be defined with `async def`.
+#### action ####
+Similar to `Plugin.action` but possessing another parameter.
+> *async*
+> 
+> **OnMessagePlugin.action(self, message)** : *None*
+>
+> **message** : A discord.Message object of the most recent message sent
 
 ### plugin.OnReactionPlugin ###
-Extending `OnReactionPlugin` will make `action()` fire only after a message is reacted to, in any channel on any server (that Idea has access to). This is very similar to reactions.
+Extending `OnReactionPlugin` will make `action` fire only after a message is reacted to, in any channel on any server (that Idea has access to). This is very similar to reactions.
 
-> self.action(reaction, user)
-
-`action` is given two more arguments, `reaction`, a `discord.Reaction`, and `user`, a `discord.Member` who create the reaction. Must be defined with `async def`.
+> *async*
+> 
+> **OnReactionPlugin.action(self, reaction, user)** : *None*
+>
+> **reaction** : A discord.Reaction object of the reaction to a message
+>
+> **user** : A discord.User object of the user who reacted to the message
