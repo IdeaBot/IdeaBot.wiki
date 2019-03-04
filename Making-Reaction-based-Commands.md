@@ -4,17 +4,17 @@ This page is intended for people who want to help expand IdeaBot by giving it mo
 
 ## The ReactionCommand Interace ##
 
-There is Reaction<Add/Remove>Command interface (located in reactions/reactioncommand.py if you're curious) that you need to implement for the bot to recognize your reaction command.  There is one method you must write, and another that is optional (in case you need it).
+There is Reaction<Add/Remove>Command interface (located in libs/reaction.py if you're curious) that you need to implement for the bot to recognize your reaction command.  There is one method you must write, and another that is optional (in case you need it).
 
 *Note: There are Admin extensions of these interfaces that pass the client (bot) variable into the command as well, which is useful when information from the bot is needed*
 
 **Required:** `action(self, reaction, user)` should do whatever you want the bot to do when responding to your reaction.  You can assume that `reaction` and `user` already passed the `matches` method you wrote, so you don't have to do validation on it. If your action implementation does not have `yield from` in it somewhere, you must import asyncio and classify action as a coroutine (with `@asyncio.coroutine` on the line above `def action(...):`)
 
-**Optional:**`matches(self, reaction, user)` should return `True` when the message should be responded to by the bot.  Note that `reaction` is a `discord.Reaction` object, so to get the emoji, you'll have to do `reaction.emoji`. To get the text from the reaction, you'll have to do `reaction.message.content`. Also note the creator(author) of the message is `reaction.message.author` while the creator of the reaction is `user`.
+**Optional:**`matches(self, reaction, user)` should return `True` when the message should be responded to by the bot. The `matches` method is only called when the emoji set up for your reaction-command is added to or removed from a message. Note that `reaction` is a `discord.Reaction` object, so to get the emoji, you'll have to do `reaction.emoji`. To get the text from the reaction, you'll have to do `reaction.message.content`. Also note the creator(author) of the message is `reaction.message.author` while the creator of the reaction is `user`.
 
 ## A Simple Example ##
 
-This is the Retry Command (located in reactions/ping.py).
+This is the Retry Command (located in [addons/basics/ping.py](https://github.com/IdeaBot/basics/blob/master/ping.py)).
 
 For demonstration purposes matches is implemented, but it does not have to be.
 
