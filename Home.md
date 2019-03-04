@@ -8,15 +8,17 @@ If you're looking for how to set up Idea on your server, [click here](https://gi
 Otherwise, continue to learn how to host your own bot.
 
 ### Running it for the first time:
-You need two Python3 libraries installed before the bot will function properly. These are stored in the requirements.txt so it's one easy command
+IdeaBot contains some submodules, so be sure to use `--recursive` in your clone command. Alternately, do
+```git submodule update --init```
+after cloning IdeaBot to initialize and clone the submodules.
 
-First, install BeautifulSoup4 & Discord.py with
+You need to install some Python3 dependencies before the bot will function properly. These are stored in the requirements.txt file(s) so it's one easy command:
 
-```pip3 install -r <path to IdeaBot directory>/requirements.txt```
+```pip3 install -r <path to IdeaBot directory>/requirements.txt <path to IdeaBot directory>/addons/**/requirements.txt```
 
 or
 
-```pip install -r <path to IdeaBot directory>/requirements.txt```.
+```pip install -r <path to IdeaBot directory>/requirements.txt <path to IdeaBot directory>/addons/**/requirements.txt```.
 
 If both of those commands give an error, you probably need to install pip, or connect to the internet.
 
