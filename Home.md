@@ -51,4 +51,4 @@ To stop it, simply press CTRL+C.
 **NOTE:** IdeaBot is fully tested on Linux. The bot may also work on Windows, but I'm not sure why you'd want to put yourself through that when you can install Linux from the Windows 10 store.
 
 ### Suggesting Features:
-If you want a feature added, and you don't want to make it yourself, ask for it in the #wishlist channel [on our Discord](https://discord.gg/gwq2vS7) or create an Issue!
+If you want a feature added, and you don't want to make it yourself, [here's how](https://github.com/IdeaBot/IdeaBot/wiki/Feature-Requests).
