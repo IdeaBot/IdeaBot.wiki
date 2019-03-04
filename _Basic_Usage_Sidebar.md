@@ -1,6 +1,6 @@
 **[Setup](https://github.com/IdeaBot/IdeaBot/wiki/Setup)**
 
-~~**[Feature Request (WIP)]()**~~
+**[Feature Request](https://github.com/IdeaBot/IdeaBot/wiki/Feature-Requests)**
 
 ~~**[All Features (WIP)]()**~~
 
