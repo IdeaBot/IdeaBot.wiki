@@ -1,5 +1,9 @@
 **[Setup](https://github.com/IdeaBot/IdeaBot/wiki/Setup)**
 
+~~**[Feature Request (WIP)]()**~~
+
+~~**[All Features (WIP)]()**~~
+
 **[Active Features](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#getting-idea-to-listen)**
 
 - [Help](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#help)
