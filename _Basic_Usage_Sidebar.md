@@ -2,7 +2,7 @@
 
 **[Feature Request](https://github.com/IdeaBot/IdeaBot/wiki/Feature-Requests)**
 
-~~**[All Features (WIP)]()**~~
+**[All Features](https://github.com/IdeaBot/IdeaBot/wiki/Feature-Overview)**
 
 **[Active Features](https://github.com/IdeaBot/IdeaBot/wiki/Basic-Usage#getting-idea-to-listen)**
 
