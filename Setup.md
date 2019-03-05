@@ -32,3 +32,14 @@ Idea will then respond with a message asking for the emoji to link.
 *NOTE:* Using custom emojis is recommended for reaction-commands. Regular emojis will also work, but are not recommended.
 
 *NOTE2:* The command for setting up emojis is called `emoji_starter`. You'll probably want to setup permissions on that so only certain people can change reaction emojis.
+
+## News and Updates ##
+To get updates about Idea development (release notes, updates, new features, etc.), add a channel to the `Idea Announcements` pipe (make sure Idea has permission to send messages in that channel). As Idea development transitions to a more frequent update schedule, new features and bug fixes will be announced through the pipe.
+
+**To get IdeaBot announcements, use**
+
+```@<Idea mention> add <channel> to pipe "Idea Announcements" ```
+
+Bigger updates will also be announced through the `Idea Broadcasts` pipe.
+
+```@<Idea mention> add <channel> to pipe "Idea Broadcasts" ```
