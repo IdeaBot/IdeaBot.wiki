@@ -109,6 +109,7 @@ For more information on a specific feature, follow the link to the package's REA
 
 **__Notable Features__**
 - To do lists (`todo`)
+- Reminders (`reminder`, `reminder_cancel`)
 
 ## ToText ##
 **[README](https://github.com/IdeaBot/tasks#tasks)**
