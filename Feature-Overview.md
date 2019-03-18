@@ -9,8 +9,8 @@ For more information on a specific feature, follow the link to the package's REA
 
 **__Notable features__**
 - help command (`help`)
-- random number generator (`dice_roll`)
-- internal permission and emoji setters (`perms_setter`, `emoji_starter`, `emoji_setter`)
+- random number generator (`random`)
+- internal permission and emoji setters (`perms_setter`, `setemoji`, `emoji_setter`)
 - live add-on loading & deleting (`load`, `unload`)
 - error handling and reporting to devs (`error_pm`)
 
@@ -20,15 +20,15 @@ For more information on a specific feature, follow the link to the package's REA
 **__Notable features__**
 - change Idea's nickname (`nickname`)
 - message pinning, without giving everyone the ability to delete messages (`pin`, `unpin`)
-- invalid messages (`zz_invalid`)
+- invalid messages (`zzc_invalid`)
 - status message for devs (`status`)
 
 ## CardLife ##
 **[README](https://github.com/IdeaBot/CardLife#cardlife)**
 
 **__Notable features__**
-- CardLife online servers (`cardlife_add_server_status`, `cardlife_server_status`)
-- Info about a specific CL server (`cardlife_server_info`)
+- CardLife online servers (`claddstatus`, `clstatus`)
+- Info about a specific CL server (`clinfo`)
 
 ## Dev-addons ##
 **[README](https://github.com/IdeaBot/dev-addons#dev-addons)**
@@ -36,7 +36,7 @@ For more information on a specific feature, follow the link to the package's REA
 **__Notable Features__**
 - Set Idea's game, devs only (`game`)
 - Run Python code snippets, devs only (`execute`)
-- Get things' IDs (`id`, `idc`, `roles`)
+- Get things' IDs (`emojid`, `userid`, `roleid`)
 
 ## Explorer ##
 **[README](https://github.com/IdeaBot/explorer#explorer)**
@@ -64,8 +64,8 @@ For more information on a specific feature, follow the link to the package's REA
 **[README](https://github.com/IdeaBot/karma#karma)**
 
 **__Notable Features__**
-- Upvote and downvote text (`KarmaAdderCommand`)
-- View karma rankings (`KarmaValueCommand`)
+- Upvote and downvote text (`karma`)
+- View karma rankings (`karmaval`)
 
 ## Management ##
 **[README](https://github.com/IdeaBot/management#management)**
@@ -86,23 +86,23 @@ For more information on a specific feature, follow the link to the package's REA
 **[README](https://github.com/IdeaBot/quotes#quotes)**
 
 **__Notable Features__**
-- Repost a message (`DisplayQuote`)
-- Save a message for later (`SaveQuote`)
-- Find a saved message by ID (`retrievequote`)
+- Repost a message (`display1uote`)
+- Save a message for later (`savequote`)
+- Find a saved message by ID (`loadquote`)
 
 ## Robocraft ##
 **[README](https://github.com/IdeaBot/Robocraft#robocraft)**
 
 **__Notable Features__**
 - Retrieve in-game clan/player avatars (`rc_avatar`)
-- Search the CRF (`factory_ui`)
+- Search the CRF (`factory`)
 
 ## Roller ##
 **[README](https://github.com/IdeaBot/roller#roller)**
 
 **__Notable Features__**
-- Colour reaction roles (`CreateColourRoles`, `DeleteColourRoles`)
-- Custom reaction role messages (`rolemessage_create`)
+- Colour reaction roles (`colourroles`, `delcolourroles`)
+- Custom reaction role messages (`createrolemessage`)
 
 ## Tasks ##
 **[README](https://github.com/IdeaBot/tasks#tasks)**
@@ -115,7 +115,7 @@ For more information on a specific feature, follow the link to the package's REA
 **[README](https://github.com/IdeaBot/tasks#tasks)**
 
 **__Notable Features__**
-- Get text from an image, via OCR (`ocr2text`)
+- Get text from an image, via OCR (`img2text`)
 
 ## UIdea ##
 **[README](https://github.com/IdeaBot/UIdea#uidea)**
@@ -130,8 +130,8 @@ For more information on a specific feature, follow the link to the package's REA
 
 **__Notable Features__**
 - Single-message voting (`simplemessage_add`, `simplemessage_remove`, `simplemessage_tally`)
-- Customisable polls (`StartVote`)
-- Private ballot messages (`StartBallot`, `StartBallotC`)
+- Customisable polls (`startvote`)
+- Private ballot messages (`startballot`, `startballotc`)
 - Single Transferable Vote, "STV", and First Past The Post, "FPTP", support
 
 ## Web_scraper ##
