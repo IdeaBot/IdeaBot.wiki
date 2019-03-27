@@ -4,11 +4,13 @@ This page is intended for people who want to help expand IdeaBot by giving it mo
 
 ## The Command Interace ##
 
-There is Command interface (located in commands/command.py if your curious) that you need to implement for the bot to recognize your command.  There are two methods you need to write in your command: matches and action.
+There is Command interface (located in libs/command.py if you're curious) that you need to implement for the bot to recognize your command.  There are two methods you need to write in your command: matches and action.
 
 `matches(self, message)` should return `True` when the message should be responded to by the bot.  Note that `message` is a `discord.Message` object, so to get the text of the message, you'll have to do `message.content`.  Also note that regex `MatchObject`s have boolean values, so you can return the result of `re.search`.
 
 `action(self, message)` should do whatever you want the bot to do when responding to your command.  You can assume that `message` already passed the `matches` method you wrote, so you don't have to do validation on it.  To respond, use `self.send_message`, a `discord.Client::send_message` function.  Call it like `yield from self.send_message(message.channel, "<Your text here>")`.
+
+For your command to be recognized, save your .py file in the `addons` folder or an immediate subfolder of `addons`.
 
 ## A Simple Example ##
 
@@ -62,7 +64,7 @@ This is the matches method.  `r\bping\b` searches for the full word "ping" anywh
 
 As talked about before, this is using the `self.send_message` function to respond to the message in the same channel.  The `yield from` syntax may be unfamiliar to you, but this is just due to using some `asyncio` stuff in the discord library.
 
-## Loading Commands into IdeaBot##
+## Loading Commands into IdeaBot ##
 
 IdeaBot automatically loads all commands placed directly in `/addons/` or `/addons/*/` (ie one folder deep). When you write your command, save it in its own file in the commands directory.  
 After this, you're ready to test.  There are instructions on how to start the bot in the Home wiki page.  Make sure you command works the way you want it to before sending a pull request.
