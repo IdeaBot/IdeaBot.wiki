@@ -12,6 +12,8 @@ There is Reaction<Add/Remove>Command interface (located in libs/reaction.py if y
 
 **Optional:**`matches(self, reaction, user)` should return `True` when the message should be responded to by the bot. The `matches` method is only called when the emoji set up for your reaction-command is added to or removed from a message. Note that `reaction` is a `discord.Reaction` object, so to get the emoji, you'll have to do `reaction.emoji`. To get the text from the reaction, you'll have to do `reaction.message.content`. Also note the creator(author) of the message is `reaction.message.author` while the creator of the reaction is `user`.
 
+For your reaction command to be loaded, save your .py file in the `addons` folder or an immediate subfolder of `addons`.
+
 ## A Simple Example ##
 
 This is the Retry Command (located in [addons/basics/ping.py](https://github.com/IdeaBot/basics/blob/master/ping.py)).
