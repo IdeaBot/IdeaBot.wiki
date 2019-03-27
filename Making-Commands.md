@@ -10,7 +10,7 @@ There is Command interface (located in libs/command.py if you're curious) that y
 
 `action(self, message)` should do whatever you want the bot to do when responding to your command.  You can assume that `message` already passed the `matches` method you wrote, so you don't have to do validation on it.  To respond, use `self.send_message`, a `discord.Client::send_message` function.  Call it like `yield from self.send_message(message.channel, "<Your text here>")`.
 
-For your command to be recognized, save your .py file in the `addons` folder or an immediate subfolder of `addons`.
+For your command to be loaded, save your .py file in the `addons` folder or an immediate subfolder of `addons`.
 
 ## A Simple Example ##
 
