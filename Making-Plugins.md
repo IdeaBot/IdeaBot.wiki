@@ -8,6 +8,8 @@ There is a Plugin interface (located in libs/plugins.py if you're curious) that 
 
 `action(self)` is the most important method to implement. Use this method to add whatever functionality you want. It will be looped externally for the whole time the bot is running, so plan accordingly.
 
+For your plugin to be loaded, save your .py file in the `addons` folder or an immediate subfolder of `addons`.
+
 ## Some examples ##
 
 Check out plugins in plugins/ for examples. The Plugin interface is very powerful, so it is capable of doing just about anything. You can also link your plugin with command(s) and reaction(s) to make it do even more things!
